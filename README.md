@@ -70,6 +70,3 @@ captcha_study/
 - For study only, not production-ready
 - Captcha validated on server side
 
-## License
-
-MIT
