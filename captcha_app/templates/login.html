@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>登录</title>
+  </head>
+  <body>
+    <form action="" method="post">
+      {% csrf_token %}
+      <p style="color: red">{{ error }}</p>
+      <p>用户名：<input type="text" name="username" /></p>
+      <p>密码：<input type="password" name="password" /></p>
+      <p>验证码：<input type="text" name="captcha" /></p>
+      <img
+        src="{% url 'captcha_app:captcha' %}"
+        alt="验证码"
+        onclick="changeCode(this)"
+      />
+      <br />
+      <input type="submit" value="登录" />
+    </form>
+    <script>
+      function changeCode(obj) {
+        obj.src = "{% url 'captcha_app:captcha' %}?r=" + Math.random();
+      }
+    </script>
+  </body>
+</html>
